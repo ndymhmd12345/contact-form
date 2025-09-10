@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #001f54, #ff0044);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.contact-section {
+    background: rgba(0,0,0,0.6);
+    padding: 40px 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+.contact-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #00c6ff, #ff0044);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.contact-form {
+    display: flex;
+    flex-direction: column;
+}
+.contact-form label { margin: 10px 0 5px; text-align: right; }
+.contact-form input, .contact-form textarea {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+.contact-form button {
+    padding: 12px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #00c6ff, #ff0044);
+    color: #fff;
+    transition: 0.3s;
+}
+.contact-form button:hover { transform: scale(1.05); }
+#successMessage {
+    display: none;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #00ff99;
+}
+#successMessage {
+    display: none;
+    margin-top: 15px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    color: #00ff99;
+    background: rgba(0,0,0,0.5);
+    font-size: 1.1rem;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+#successMessage.show {
+    display: block;
+    opacity: 1;
+}
+/* Mobile phones (شاشات صغيرة جدا) */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+  h1 {
+    font-size: 1.4rem;
+  }
+  .hero {
+    padding: 16px;
+    font-size: 2rem;
+  }
+}
+
+/* Tablets (شاشات وسطية) */
+@media (min-width: 481px) and (max-width: 768px) {
+  body {
+    font-size: 15px;
+    padding: 0 12px;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+  .hero {
+    max-width: 90%;
+    padding: 18px;
+  }
+}
+
+/* Laptops & small desktops */
+@media (min-width: 769px) and (max-width: 1200px) {
+  body {
+    font-size: 16px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  .hero {
+    max-width: 700px;
+  }
+}
+
+/* Large desktops */
+@media (min-width: 1201px) {
+  body {
+    font-size: 17px;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+
+</style>
+</head>
+<body>
+<section class="contact-section">
+    <h2>تواصل معنا</h2>
+    <p>نسعد بخدمتك دائمًا – راسلنا الآن</p>
+    <form class="contact-form" id="contactForm">
+        <label for="name">الاسم</label>
+        <input type="text" id="name" name="name" placeholder="ادخل اسمك" required>
+
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" required>
+
+        <label for="message">رسالتك</label>
+        <textarea id="message" name="message" placeholder="اكتب رسالتك هنا" required></textarea>
+
+        <button type="submit">إرسال الرسالة</button>
+    </form>
+    <div id="successMessage">تم إرسال الرسالة بنجاح ✅</div>
+</section>
+
+<script>
+const form = document.getElementById('contactForm');
+const successMsg = document.getElementById('successMessage');
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault(); // منع إعادة تحميل الصفحة
+    const formData = new FormData(form);
+
+    fetch('contact.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.text())
+    .then(data => {
+        successMsg.style.display = 'block';
+        form.reset(); // تفريغ الفورم بعد الإرسال
+    })
+    .catch(error => {
+        alert('حدث خطأ أثناء الإرسال.');
+        console.error(error);
+    });
+});
+      form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const formData = new FormData(form);
+
+            fetch('contact.php', { method: 'POST', body: formData })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.debug) {
+                        console.log("=== PHPMailer Debug ===");
+                        data.debug.forEach(line => console.log(line));
+                    }
+                    if (data.success) {
+                        successMsg.textContent = data.message;
+                        successMsg.classList.add('show');
+                        form.reset();
+                        setTimeout(() => successMsg.classList.remove('show'), 5000);
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(error => {
+                    alert('حدث خطأ أثناء الإرسال.');
+                    console.error(error);
+                });
+        });
+</script>
+</body>
+</html>

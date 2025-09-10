@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تعلم CSS بالعربي - دروس متكاملة (100 درس)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:'Cairo',sans-serif;
+      background:#0a3d62;
+      color:#f0f0f0;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* HERO */
+    .hero{
+      background:linear-gradient(135deg,#0396ff33,#0095ff31);
+      width:100%;
+      max-width:600px;
+      margin:15px 12px;
+      border-radius:16px;
+      padding:22px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 8px 30px rgba(2,8,23,0.6);
+    }
+    .hero[aria-label]{font-weight:900;color:#fbc531;font-size:4.5rem;letter-spacing:.16em;text-shadow:0 0 15px rgba(246, 182, 3, 0.3)}
+
+    h1{
+      text-align:center;
+      margin:12px 8px;
+      font-weight:700;
+      font-size:2rem;
+      color:#d1d8e0;
+    }
+
+    /* MAIN GRID */
+    main{
+      width:100%;
+      max-width:1200px;
+      padding:18px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:16px;
+      align-items:start;
+    }
+
+    /* lesson card */
+    .lesson-card{
+      background:#1e3799;
+      border-radius:12px;
+      padding:14px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.3);
+      transition:transform .28s cubic-bezier(.2,.9,.2,1),box-shadow .28s;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      user-select:text;
+      min-height:120px;
+      opacity:0;
+      transform:translateY(18px) scale(.995);
+      will-change:transform,opacity;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .lesson-card.visible{opacity:1;transform:translateY(0) scale(1);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.2,1)}
+    .lesson-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 14px 36px rgba(0,0,0,0.5)}
+
+    .lesson-card h3{font-size:1.05rem;color:#f5f6fa;font-weight:700;margin:0;display:flex;align-items:center;gap:8px}
+    .lesson-card p{color:#dcdde1;line-height:1.45;font-size:0.95rem;margin:0;flex:1}
+    .lesson-card code{background:#3c40c6;color:#f8f8f2;padding:6px;border-radius:6px;display:block;font-family:ui-monospace,monospace;font-size:0.85rem;white-space:pre-wrap;word-break:break-word}
+
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .badge{min-width:36px;min-height:36px;border-radius:8px;background:linear-gradient(45deg,rgba(251,197,49,0.12),rgba(255,255,255,0.02));color:#fbc531;display:inline-grid;place-items:center;font-weight:800;padding:0 8px}
+
+ /* Footer */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1; /* يملأ المساحة */
+}
+
+#site-footer {
+  margin-top: auto;
+}
+
+
+main {
+  flex: 1; /* يملأ المساحة */
+}
+
+#site-footer {
+  margin-top: auto;
+}
+
+
+
+    /* عند إضافة الكلاس visible */
+    #site-footer.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #site-footer h2 {
+      font-size: 1.8rem;
+      margin: 0 0 16px;
+      font-weight: 900;
+      color: #fbc531;
+      text-shadow: 0 0 8px #fbc531, 0 0 20px #fbc531, 0 0 30px #f9ca24;
+    }
+
+    #site-footer .cta {
+      display: inline-block;
+      background: linear-gradient(45deg,#fbc531,#f9ca24);
+      color: #2f3640;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(251,197,49,0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #site-footer .cta:hover,
+    #site-footer .cta:focus {
+      transform: scale(1.1) rotate(-2deg);
+      box-shadow: 0 12px 40px rgba(249,202,36,0.6);
+    }
+
+    #site-footer .copyright {
+      color: #a4b0be;
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width:600px) {
+      #site-footer {
+        padding: 24px 12px;
+      }
+      #site-footer h2 {
+        font-size: 1.4rem;
+      }
+      #site-footer .cta {
+        display: block;
+        max-width: 320px;
+        margin: 12px auto;
+        font-size: 1rem;
+      }
+    }
+/* ========================= */
+/* Responsive Breakpoints    */
+/* ========================= */
+
+/* Mobile phones (شاشات صغيرة جدا) */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+  h1 {
+    font-size: 1.4rem;
+  }
+  .hero {
+    padding: 16px;
+    font-size: 2rem;
+  }
+}
+
+/* Tablets (شاشات وسطية) */
+@media (min-width: 481px) and (max-width: 768px) {
+  body {
+    font-size: 15px;
+    padding: 0 12px;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+  .hero {
+    max-width: 90%;
+    padding: 18px;
+  }
+}
+
+/* Laptops & small desktops */
+@media (min-width: 769px) and (max-width: 1200px) {
+  body {
+    font-size: 16px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  .hero {
+    max-width: 700px;
+  }
+}
+
+/* Large desktops */
+@media (min-width: 1201px) {
+  body {
+    font-size: 17px;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="hero" aria-label="شعار CSS">CSS</div>
+  <h1>تعلم CSS بالعربي - دروس متكاملة</h1>
+  <main id="lessons">
+    <!-- Start: User's original 50 lessons (copied verbatim) -->
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3>مقدمة في CSS <span class="badge">1</span></h3></div>
+    <p>CSS هي لغة تصميم صفحات الويب التي تسمح لك بتنسيق النصوص، الألوان، التخطيطات، وأكثر.</p>
+    <code>p { color: blue; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3>تحديد الألوان <span class="badge">2</span></h3></div>
+    <p>يمكنك تحديد ألوان النصوص والخلفيات باستخدام أسماء الألوان أو رموز HEX أو RGB.</p>
+    <code>h1 { background-color: #3498db; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3>الخطوط <span class="badge">3</span></h3></div>
+    <p>تغيير نوع الخط وحجمه باستخدام خاصيتي font-family و font-size.</p>
+    <code>body { font-family: 'Cairo', sans-serif; font-size: 16px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3>الهوامش والحشوات <span class="badge">4</span></h3></div>
+    <p>الهوامش (margin) تحدد المسافة خارج العنصر، والحشوات (padding) تحدد المسافة داخل العنصر.</p>
+    <code>div { margin: 10px; padding: 15px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3>الصناديق (Box Model) <span class="badge">5</span></h3></div>
+    <p>كل عنصر عبارة عن صندوق يتكون من المحتوى، الحشوة، الحدود، والهامش.</p>
+    <code>box-sizing: border-box;</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3>الاختيارات (Selectors) <span class="badge">6</span></h3></div>
+    <p>اختيار العناصر لتطبيق التنسيق عليها مثل العناصر، الأصناف، أو المعرفات.</p>
+    <code>.highlight { background-color: yellow; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3>التموضع (Positioning) <span class="badge">7</span></h3></div>
+    <p>التحكم في موقع العناصر باستخدام position: static, relative, absolute, fixed, sticky.</p>
+    <code>div { position: relative; top: 10px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3>المرونة (Flexbox) <span class="badge">8</span></h3></div>
+    <p>تصميم تخطيطات مرنة باستخدام خصائص flex container و flex items.</p>
+    <code>display: flex; justify-content: center;</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3>الشبكات (Grid) <span class="badge">9</span></h3></div>
+    <p>إنشاء تخطيطات شبكية معقدة باستخدام CSS Grid.</p>
+    <code>display: grid; grid-template-columns: repeat(3, 1fr);</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3>التحولات (Transitions) <span class="badge">10</span></h3></div>
+    <p>إضافة تأثيرات انتقالية سلسة عند تغير الخصائص.</p>
+    <code>button { transition: background-color 0.3s ease; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> مقدمة إلى CSS <span class="badge">11</span></h3></div>
+    <p>CSS تعني Cascading Style Sheets للتحكم في تصميم صفحات الويب.</p>
+    <code>p { color: red; font-size: 16px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Selectors أساسية <span class="badge">12</span></h3></div>
+    <p>كيفية اختيار العناصر في الصفحة لتطبيق الأنماط.</p>
+    <code>h1 { font-weight: bold; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Selectors متقدمة <span class="badge">13</span></h3></div>
+    <p>اختيار العناصر باستخدام class، id، attributes، pseudo-classes.</p>
+    <code>.menu { background-color: #333; color:#fff; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Color Properties <span class="badge">14</span></h3></div>
+    <p>تغيير الألوان باستخدام أسماء الألوان، Hex، RGB، RGBA.</p>
+    <code>article { background-color: #f4ca3a; color: rgba(0,0,0,0.7); }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Font Properties <span class="badge">15</span></h3></div>
+    <p>التحكم في الخط وحجمه وسمكه.</p>
+    <code>p { font-family: Arial, sans-serif; font-size: 16px; font-weight: 600; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Text Properties <span class="badge">16</span></h3></div>
+    <p>التحكم في اتجاه النص، محاذاته، تزيينه.</p>
+    <code>h2 { text-align:center; text-decoration: underline; line-height:1.5; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Box Model <span class="badge">17</span></h3></div>
+    <p>كل عنصر يحتوي على content, padding, border, margin.</p>
+    <code>article { padding: 10px; border: 2px solid #333; margin: 15px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Display Property <span class="badge">18</span></h3></div>
+    <p>تحكم في كيفية عرض العناصر: block, inline, inline-block, none.</p>
+    <code>span { display: inline-block; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Positioning <span class="badge">19</span></h3></div>
+    <p>تحديد مكان العنصر باستخدام relative, absolute, fixed, sticky.</p>
+    <code>article { position: relative; top: 10px; left: 20px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Float & Clear <span class="badge">20</span></h3></div>
+    <p>تحريك العناصر لليمين أو اليسار، وتنظيف العناصر.</p>
+    <code>img { float: left; margin-right:10px; } .clearfix::after { content:""; clear:both; display:block; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Flexbox: display <span class="badge">21</span></h3></div>
+    <p>تحويل الحاوية إلى flex container.</p>
+    <code>.container { display: flex; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Flexbox: justify-content <span class="badge">22</span></h3></div>
+    <p>محاذاة العناصر أفقياً.</p>
+    <code>.container { justify-content: space-around; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Flexbox: align-items <span class="badge">23</span></h3></div>
+    <p>محاذاة العناصر عمودياً.</p>
+    <code>.container { align-items: center; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Flexbox: flex-wrap <span class="badge">24</span></h3></div>
+    <p>تحديد كيفية التفاف العناصر داخل الحاوية.</p>
+    <code>.container { flex-wrap: wrap; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Grid: display <span class="badge">25</span></h3></div>
+    <p>تحويل الحاوية إلى grid container.</p>
+    <code>.grid-container { display: grid; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Grid: grid-template-columns <span class="badge">26</span></h3></div>
+    <p>تحديد أعمدة الشبكة.</p>
+    <code>.grid-container { grid-template-columns: repeat(3, 1fr); }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Grid: grid-template-rows <span class="badge">27</span></h3></div>
+    <p>تحديد صفوف الشبكة.</p>
+    <code>.grid-container { grid-template-rows: 100px 200px 150px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Grid: gap <span class="badge">28</span></h3></div>
+    <p>المسافة بين الأعمدة والصفوف.</p>
+    <code>.grid-container { gap: 20px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Backgrounds <span class="badge">29</span></h3></div>
+    <p>تعيين خلفية للعنصر: لون، صورة، gradient.</p>
+    <code>body { background: linear-gradient(to right, #232526, #414345); }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Border Properties <span class="badge">30</span></h3></div>
+    <p>تحديد الحدود: اللون، السمك، النمط، نصف القطر.</p>
+    <code>article { border: 2px solid #333; border-radius:10px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Margin & Padding <span class="badge">31</span></h3></div>
+    <p>التحكم في المسافات الخارجية والداخلية للعناصر.</p>
+    <code>article { margin: 20px; padding: 15px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Width & Height <span class="badge">32</span></h3></div>
+    <p>تحديد أبعاد العناصر.</p>
+    <code>article { width: 200px; height: 150px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Max-Width & Min-Width <span class="badge">33</span></h3></div>
+    <p>تحديد الحد الأقصى والأدنى لعرض العنصر.</p>
+    <code>img { max-width: 100%; min-width: 150px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Max-Height & Min-Height <span class="badge">34</span></h3></div>
+    <p>تحديد الحد الأقصى والأدنى لارتفاع العنصر.</p>
+    <code>article { max-height: 300px; min-height: 100px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Overflow <span class="badge">35</span></h3></div>
+    <p>التحكم في محتوى العنصر عند تجاوز الحجم.</p>
+    <code>article { overflow: auto; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Text Overflow <span class="badge">36</span></h3></div>
+    <p>كيفية التعامل مع النص الطويل داخل العنصر.</p>
+    <code>p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Visibility <span class="badge">37</span></h3></div>
+    <p>التحكم في رؤية العناصر.</p>
+    <code>article { visibility: hidden; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Opacity <span class="badge">38</span></h3></div>
+    <p>التحكم في شفافية العنصر.</p>
+    <code>article { opacity: 0.5; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Z-Index <span class="badge">39</span></h3></div>
+    <p>تحديد ترتيب العناصر فوق بعضها البعض.</p>
+    <code>article { position: relative; z-index: 10; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Position: Sticky <span class="badge">40</span></h3></div>
+    <p>عنصر يبقى ملتصق عند التمرير داخل الحاوية.</p>
+    <code>header { position: sticky; top: 0; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Pseudo-classes <span class="badge">41</span></h3></div>
+    <p>تطبيق أنماط على حالات معينة للعناصر.</p>
+    <code>a:hover { color: red; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Pseudo-elements <span class="badge">42</span></h3></div>
+    <p>إنشاء عناصر افتراضية داخل العناصر.</p>
+    <code>p::first-letter { font-size: 2rem; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Background Image <span class="badge">43</span></h3></div>
+    <p>تعيين صورة كخلفية للعنصر.</p>
+    <code>article { background-image: url('image.jpg'); background-size: cover; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Linear Gradient <span class="badge">44</span></h3></div>
+    <p>إنشاء تدرجات لونية خطية.</p>
+    <code>article { background: linear-gradient(to right, #f4ca3a, #e0b722); }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Radial Gradient <span class="badge">45</span></h3></div>
+    <p>إنشاء تدرجات لونية دائرية.</p>
+    <code>article { background: radial-gradient(circle, #232526, #414345); }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Border-radius <span class="badge">46</span></h3></div>
+    <p>تدوير زوايا العناصر.</p>
+    <code>article { border-radius: 12px; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Box-shadow <span class="badge">47</span></h3></div>
+    <p>إضافة ظل للعناصر.</p>
+    <code>article { box-shadow: 0 4px 10px rgba(0,0,0,0.2); }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Text-shadow <span class="badge">48</span></h3></div>
+    <p>إضافة ظل للنصوص.</p>
+    <code>h1 { text-shadow: 2px 2px 5px rgba(0,0,0,0.3); }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Transitions <span class="badge">49</span></h3></div>
+    <p>تطبيق انتقال سلس عند تغيير خصائص العنصر.</p>
+    <code>button { transition: all 0.3s ease; }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head"><h3> Transform: Scale <span class="badge">50</span></h3></div>
+    <p>تكبير أو تصغير العناصر عند المرور عليها.</p>
+    <code>article:hover { transform: scale(1.1); }</code>
+</article>
+
+<!-- End of user's original 50 lessons -->
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Transform: Rotate <span class="badge">51</span></h3></div>
+  <p>استخدام clamp للتحكم المرن في الأحجام.</p>
+  <code>article:hover { transform: rotate(15deg); }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Transform: Translate <span class="badge">52</span></h3></div>
+  <p>المتغيرات تسهل إدارة الثيمات.</p>
+  <code>article:hover { transform: translateX(20px); }</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Animations <span class="badge">53</span></h3></div>
+  <p>دوال لحساب الأبعاد ديناميكياً.</p>
+  <code>@keyframes fade{0%{opacity:0}100%{opacity:1}} .anim{animation:fade 1s ease;}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Keyframes <span class="badge">54</span></h3></div>
+  <p>تهيئة مقاسات الخطوط للاستجابة.</p>
+  <code>@keyframes slide{0%{transform:translateX(0)}50%{transform:translateX(50px)}100%{transform:translateX(0)}}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Media Queries <span class="badge">55</span></h3></div>
+  <p>تحكم بالصور داخل الحاوية دون تشويه.</p>
+  <code>@media (max-width:768px){body{font-size:14px}}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Overflow-x & Overflow-y <span class="badge">56</span></h3></div>
+  <p>شكل العنصر وتأثير النص حوله.</p>
+  <code>article{overflow:auto} /* control overflow-x and overflow-y */</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Cursor <span class="badge">57</span></h3></div>
+  <p>قطع العنصر بأشكال مخصصة.</p>
+  <code>button{cursor:pointer}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Content Property <span class="badge">58</span></h3></div>
+  <p>تأثيرات Blur / Contrast / Saturate.</p>
+  <code>p::before{content:'ملاحظة:'}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> List Styles <span class="badge">59</span></h3></div>
+  <p>تأثير Glassmorphism بخلفية باهتة.</p>
+  <code>ul{list-style-type:square}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> CSS Grid <span class="badge">60</span></h3></div>
+  <p>انشاء عدادات تلقائية بالعناوين.</p>
+  <code>display:grid; grid-template-columns:1fr 1fr 1fr;</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Min/Max & Clamp <span class="badge">61</span></h3></div>
+  <p>تقنية التمرير الملتزم بنقاط محاذاة.</p>
+  <code>h1{font-size:clamp(1.2rem,2.5vw,2.6rem)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> CSS Variables (Custom Properties) <span class="badge">62</span></h3></div>
+  <p>تمرير سلس داخل الصفحة.</p>
+  <code>:root{--accent:#fbc531} .btn{background:var(--accent)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Functions: calc(), min(), max() <span class="badge">63</span></h3></div>
+  <p>خصائص منطقية متوافقة مع RTL/LTR.</p>
+  <code>.box{width:calc(100% - 40px)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Responsive Typography <span class="badge">64</span></h3></div>
+  <p>وضعيات الكتابة والاتجاه.</p>
+  <code>html{font-size:16px} @media(max-width:600px){html{font-size:14px}}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Object-fit & Object-position <span class="badge">65</span></h3></div>
+  <p>تحولات ثلاثية الأبعاد خفيفة.</p>
+  <code>img{object-fit:cover;object-position:center}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> CSS Shapes <span class="badge">66</span></h3></div>
+  <p>إعطاء إحساس بالعمق.</p>
+  <code>.shape{shape-outside:circle(40% at 50% 50%)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Clip-path Basics <span class="badge">67</span></h3></div>
+  <p>تغيير الثيم حسب إعداد النظام.</p>
+  <code>.clipped{clip-path:polygon(0 0,100% 0,100% 80%,0 100%)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Filter Effects <span class="badge">68</span></h3></div>
+  <p>التحقق من دعم المتصفح لخاصية.</p>
+  <code>.img{filter:blur(2px) saturate(120%)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Backdrop-filter <span class="badge">69</span></h3></div>
+  <p>انشاء خلفيات متدرجة جميلة.</p>
+  <code>.glass{backdrop-filter:blur(8px)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> CSS Counters <span class="badge">70</span></h3></div>
+  <p>استخدام sprite لتقليل الطلبات.</p>
+  <code>.toc{counter-reset:sec} .sec:before{counter-increment:sec;content:counter(sec)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Scroll Snap <span class="badge">71</span></h3></div>
+  <p>نصائح للوصولية في الستايل.</p>
+  <code>.container{scroll-snap-type:y mandatory}.item{scroll-snap-align:start}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Smooth Scrolling <span class="badge">72</span></h3></div>
+  <p>تعزيز مظهر التركيز للمستخدمين.</p>
+  <code>html{scroll-behavior:smooth}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> CSS Logical Properties <span class="badge">73</span></h3></div>
+  <p>إخفاء بصري لعناصر للقارئات.</p>
+  <code>margin-inline-start:10px;padding-inline:1rem;</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Writing Modes & Direction <span class="badge">74</span></h3></div>
+  <p>نهج تدريجي للتجربة للمستخدم.</p>
+  <code>writing-mode:vertical-rl;direction:ltr;</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> CSS Transforms 3D <span class="badge">75</span></h3></div>
+  <p>فكرة لتقسيم الستايلات حسب المكونات.</p>
+  <code>.card{transform:rotateY(15deg)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Perspective <span class="badge">76</span></h3></div>
+  <p>استعلامات حاوية لتصميم مرن.</p>
+  <code>.wrap{perspective:1000px}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Media Features (prefers-color-scheme) <span class="badge">77</span></h3></div>
+  <p>مفاهيم منظمة لإعادة الاستخدام.</p>
+  <code>@media (prefers-color-scheme: dark){body{background:#000}}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> @supports Feature Queries <span class="badge">78</span></h3></div>
+  <p>فهم أسبقية الأنماط وتداخلها.</p>
+  <code>@supports(display:grid){.grid{display:grid}}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> CSS Functions: linear-gradient() <span class="badge">79</span></h3></div>
+  <p>قواعد توريث الخصائص داخل الشجرة.</p>
+  <code>.bg{background:linear-gradient(90deg,#f4ca3a,#e0b722)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Image Sprites (CSS only) <span class="badge">80</span></h3></div>
+  <p>اختصارات لتقليل طول الاختيارات.</p>
+  <code>.icon{background-image:url('sprite.png');background-position:0 0}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Accessibility in CSS <span class="badge">81</span></h3></div>
+  <p>اختيار الوالد بناءً على الطفل (:has).</p>
+  <code>.skip-link{position:absolute;left:-9999px}:focus{left:auto}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Focus Styles <span class="badge">82</span></h3></div>
+  <p>تحكم حسب وضع الشاشة (طولي/عرضي).</p>
+  <code>:focus{outline:3px solid rgba(251,197,49,0.4)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Visually Hidden (accessibility) <span class="badge">83</span></h3></div>
+  <p>اعداد طباعة أنيقة للصفحات.</p>
+  <code>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Progressive Enhancement <span class="badge">84</span></h3></div>
+  <p>تحسين شكل عناصر الفورم.</p>
+  <code>button{font-size:1rem} @supports(display:grid){.grid{display:grid}}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> CSS Modules concept (scoping) <span class="badge">85</span></h3></div>
+  <p>تصميم عناصر تحكم قابلة للتخصيص.</p>
+  <code>.component__title{color:var(--accent)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Container Queries (modern) <span class="badge">86</span></h3></div>
+  <p>تطبيقات CSS على رسومات SVG.</p>
+  <code>@container (min-width:600px){.card{padding:20px}}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Object-Oriented CSS ideas <span class="badge">87</span></h3></div>
+  <p>التأكد من تباين الألوان لمعايير WCAG.</p>
+  <code>.o-card{padding:1rem;border-radius:8px}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> The Cascade & Specificity <span class="badge">88</span></h3></div>
+  <p>تدرجات دورانية متقدمة.</p>
+  <code>div p{color:blue} /* specificity matters */</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Inheritance rules <span class="badge">89</span></h3></div>
+  <p>دوال حسابية في CSS.</p>
+  <code>body{color:#111} h2{color:inherit}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Pseudo-class :is() and :where() <span class="badge">90</span></h3></div>
+  <p>صور متجاوبة عبر srcset و sizes.</p>
+  <code>:is(h1,h2,h3){margin:0}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> :has() Selector (experimental) <span class="badge">91</span></h3></div>
+  <p>أفكار تنسيق شبيه بالمصفوفة بدون JS.</p>
+  <code>article:has(img){padding-top:0} /* experimental */</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Portrait vs Landscape <span class="badge">92</span></h3></div>
+  <p>نصائح للتحميل الكسول لتسريع الصفحة.</p>
+  <code>@media (orientation:portrait){body{font-size:15px}}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Print Styles (media=print) <span class="badge">93</span></h3></div>
+  <p>مقارنة أيقونات الخط مع SVG.</p>
+  <code>@media print{body{color:#000;background:#fff}}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Form Styling <span class="badge">94</span></h3></div>
+  <p>استخدام auto-placement للشبكة.</p>
+  <code>input[type=text]{padding:10px;border-radius:6px}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Custom Checkbox & Radio <span class="badge">95</span></h3></div>
+  <p>طرق عملية لعمل Footer ثابت/مرن.</p>
+  <code>.checkbox input{display:none} .checkbox span{display:inline-block}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> CSS for SVG <span class="badge">96</span></h3></div>
+  <p>تبديل الوضع الداكن عبر JS و CSS.</p>
+  <code>svg{width:100%;height:auto;fill:currentColor}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Color Contrast (WCAG) <span class="badge">97</span></h3></div>
+  <p>نظام ثيم بسيط قابل للتبديل.</p>
+  <code>.contrast{color:#fff;background:#123456}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Gradients advanced (conic) <span class="badge">98</span></h3></div>
+  <p>حركات صغيرة لتحسين التفاعل.</p>
+  <code>.conic{background:conic-gradient(from 90deg,#fbc531,#f9ca24)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> CSS Math functions <span class="badge">99</span></h3></div>
+  <p>نصائح لأداء CSS وتقليل الحجم.</p>
+  <code>width:calc(100%/3 - 16px)</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Responsive Images (srcset sizes) <span class="badge">100</span></h3></div>
+  <p>مصادر للتعلم والتطوير المستمر.</p>
+  <code><img src="a.jpg 1x, a@2x.jpg 2x" alt="a"></code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Masonry layout ideas <span class="badge">101</span></h3></div>
+  <p>شرح مختصر.</p>
+  <code>.masonry{column-count:3;column-gap:1rem}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+    <div class="card-head">
+        <h3>92. Lazy-loading patterns (CSS hints) <span class="badge">102</span></h3>
+    </div>
+    <p>شرح مختصر.</p>
+    <code>&lt;img loading="lazy" src="..."&gt;</code>
+</article>
+
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Icon Fonts vs SVG Icons <span class="badge">103</span></h3></div>
+  <p>شرح مختصر.</p>
+  <code>.icon{font-family:Icons;}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> CSS Grid auto-placement <span class="badge">104</span></h3></div>
+  <p>شرح مختصر.</p>
+  <code>.grid-auto{grid-auto-flow:dense}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Sticky footers practical <span class="badge">105</span></h3></div>
+  <p>شرح مختصر.</p>
+  <code>footer{position:sticky;bottom:0}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Dark Mode toggle (CSS + JS) <span class="badge">106</span></h3></div>
+  <p>شرح مختصر.</p>
+  <code>body.dark{--bg:#071020;background:#071020}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Theme system with CSS variables <span class="badge">107</span></h3></div>
+  <p>شرح مختصر.</p>
+  <code>:root{--bg:#0a3d62;--fg:#fff} .theme{background:var(--bg);color:var(--fg)}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Micro-interactions patterns <span class="badge">108</span></h3></div>
+  <p>شرح مختصر.</p>
+  <code>.micro{transition:transform .15s ease}</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Performance tips (critical CSS) <span class="badge">109</span></h3></div>
+  <p>شرح مختصر.</p>
+  <code>inline critical css - place above the fold</code>
+</article>
+
+<article class="lesson-card" tabindex="0">
+  <div class="card-head"><h3> Next steps & resources <span class="badge">110</span></h3></div>
+  <p>شرح مختصر.</p>
+  <code>Read docs: MDN, CSS-Tricks, A11y Project</code>
+</article>
+
+  </main>
+
+<footer id="site-footer" aria-label="تذييل الموقع">
+    <h2>تواصل معنا</h2>
+    <a class="cta" href="contact.html" aria-label="اذهب إلى صفحة التواصل">صفحة التواصل</a>
+    <div class="copyright">© 2025 جميع الحقوق محفوظة.</div>
+</footer>
+
+  <script>
+  (function(){
+    // reveal cards with IntersectionObserver (lightweight)
+    const cards = Array.from(document.querySelectorAll('.lesson-card'));
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(en => {
+        if(en.isIntersecting){
+          en.target.classList.add('visible');
+          obs.unobserve(en.target);
+        }
+      });
+    }, {root:null, rootMargin:'0px 0px -10% 0px', threshold:0.08});
+
+    cards.forEach(c => io.observe(c));
+
+    // respect reduced motion setting
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prefersReduced){
+      cards.forEach(c => { c.style.transition = 'none'; c.style.transform = 'none'; });
+    }
+
+    // show footer when near bottom
+    const footer = document.getElementById('site-footer');
+    function checkFooter(){
+      const atBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 140);
+      if(atBottom) footer.classList.add('visible');
+    }
+    window.addEventListener('scroll', checkFooter, {passive:true});
+    window.addEventListener('resize', checkFooter);
+    // initial call
+    checkFooter();
+  })();
+   document.addEventListener("DOMContentLoaded", () => {
+        const footer = document.getElementById("site-footer");
+        footer.classList.add("visible");
+    });
+  </script>
+
+</body>
+</html>
